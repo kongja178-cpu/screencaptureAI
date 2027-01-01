@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>screencaptureAI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="toggle" type="button" aria-expanded="false" aria-controls="settings">Pengaturan</button>
+    <button id="historyBtn" type="button" aria-expanded="false" aria-controls="history">Riwayat</button>
+    <button id="clear" type="button" title="Mulai obrolan baru">Baru</button>
+  </header>
+
+  <form id="settings" hidden>
+    <h1>Pengaturan</h1>
+    <fieldset>
+      <legend>Model AI</legend>
+      <label for="provider">Provider</label>
+      <select id="provider"></select>
+      <label for="model">Model</label>
+      <div class="join">
+        <input id="model" list="models" autocomplete="off" spellcheck="false" placeholder="Nama model yang mendukung gambar">
+        <button type="button" id="listModels">Ambil daftar</button>
+      </div>
+      <datalist id="models"></datalist>
+      <label for="apiKey">API key</label>
+      <div class="join">
+        <input id="apiKey" type="password" autocomplete="off">
+        <button type="button" id="deleteKey">Hapus</button>
+      </div>
+      <p class="help">Disimpan terenkripsi di komputer ini.</p>
+      <label for="baseUrl">Base URL</label>
+      <input id="baseUrl" type="url" required spellcheck="false">
+    </fieldset>
+    <fieldset>
+      <legend>Server MCP</legend>
+      <label for="mcp">Konfigurasi JSON, format sama dengan Claude Desktop</label>
+      <textarea id="mcp" rows="5" spellcheck="false" placeholder='{"mcpServers":{"contoh":{"command":"node","args":["server.js"]}}}'></textarea>
+      <p class="help">AI selalu meminta izin sebelum menjalankan tool.</p>
+    </fieldset>
+    <button type="submit" class="primary">Simpan</button>
+  </form>
+
+  <section id="history" hidden>
+    <h1>Riwayat</h1>
+    <p class="help">Obrolan dan gambarnya tersimpan terenkripsi di komputer ini, 100 yang terbaru.</p>
+    <p id="noHistory">Belum ada obrolan. Setiap jawaban otomatis tersimpan di sini.</p>
+    <ul id="chats"></ul>
+    <button id="deleteAll" type="button">Hapus semua</button>
+  </section>
+
+  <main id="chat">
+    <section id="empty">
+      <h1>Tanya apa saja yang ada di layar</h1>
+      <p id="hotkey">Tekan <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Space</kbd> dari aplikasi mana pun. Jawaban muncul di sini.</p>
+      <p>Atau tekan <kbd>Print Screen</kbd>, lalu tempel di sini dengan <kbd>Ctrl</kbd> <kbd>V</kbd>.</p>
+      <p class="help">Seluruh isi monitor atau gambar Anda dikirim ke <span id="target">provider AI</span>. Tutup dulu password dan data rahasia.</p>
+      <button id="setup" type="button" class="primary" hidden>Isi API key</button>
+    </section>
+    <button id="shot" type="button" aria-label="Perbesar tangkapan layar" hidden><img id="preview" alt="Tangkapan layar yang dikirim ke AI"></button>
+    <div id="log" aria-live="polite"></div>
+  </main>
+
+  <p id="status" role="status"></p>
+
+  <form id="askForm">
+    <label class="sr" for="question">Pertanyaan</label>
+    <textarea id="question" rows="1" maxlength="8000" placeholder="Tulis pertanyaan"></textarea>
+    <div class="actions">
+      <button type="button" id="capture" class="primary">Tangkap layar</button>
+      <button type="button" id="upload">Unggah</button>
+      <input id="file" type="file" accept="image/png,image/jpeg" aria-label="Pilih gambar" hidden>
+      <span id="current"></span>
+      <button type="submit" id="sendBtn">Kirim</button>
+      <button type="button" id="stop" hidden>Hentikan</button>
+    </div>
+  </form>
+
+  <dialog id="zoom" aria-label="Tangkapan layar"><img id="zoomed" alt="Tangkapan layar ukuran penuh"><button id="closeZoom" type="button">Tutup</button></dialog>
+  <script src="../../node_modules/marked/lib/marked.umd.js"></script>
+  <script src="markdown.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "name": "screen-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hotkey screen capture with streaming AI answers and MCP tools",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "shortcut": "electron scripts/install-shortcut.js",
+    "test": "node --test test/unit.test.js",
+    "e2e": "node test/e2e.js && node test/titlebar.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "marked": "18.4.4"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1"
+  }
+}
